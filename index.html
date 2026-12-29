@@ -561,6 +561,14 @@ function resumeGame() {
   var c = store.current;
   if (!c) { goStart(); return; }
   state = { name: c.name, si: c.si, qi: c.qi, answers: c.answers || [], started: c.started };
+  if (answerOf(state.si, state.qi)) {
+    for (var n = 0; n < TOTAL + SECTIONS.length; n++) {
+      if (!answerOf(state.si, state.qi)) { showQ(); return; }
+      if (state.qi < SECTIONS[state.si].questions.length - 1) { state.qi++; continue; }
+      if (state.si < SECTIONS.length - 1) { state.si++; state.qi = 0; saveCurrent(); showLearn(); return; }
+      showResult(); return;
+    }
+  }
   showQ();
 }
 
@@ -610,6 +618,9 @@ function answer(k) {
   var sec = SECTIONS[state.si];
   var q = sec.questions[state.qi];
   var ok = (k === q.correct);
+  for (var d = state.answers.length - 1; d >= 0; d--) {
+    if (state.answers[d].si === state.si && state.answers[d].qi === state.qi) { state.answers.splice(d, 1); }
+  }
   state.answers.push({ si: state.si, qi: state.qi, opt: k, ok: ok });
   saveCurrent();
 
@@ -651,8 +662,13 @@ function nextStep() {
 
 /* ---------------- Ergebnis ---------------- */
 function showResult() {
-  var score = 0, k;
-  for (k = 0; k < state.answers.length; k++) { if (state.answers[k].ok) { score++; } }
+  var score = 0, k, ss, qq, aa;
+  for (ss = 0; ss < SECTIONS.length; ss++) {
+    for (qq = 0; qq < SECTIONS[ss].questions.length; qq++) {
+      aa = answerOf(ss, qq);
+      if (aa && aa.ok) { score++; }
+    }
+  }
   var pct = Math.round((score / TOTAL) * 100);
   var stars = pct >= 90 ? 5 : pct >= 75 ? 4 : pct >= 60 ? 3 : pct >= 40 ? 2 : 1;
   var starStr = "";
@@ -664,16 +680,18 @@ function showResult() {
     secs.push({ ar: SECTIONS[k].arName, de: SECTIONS[k].name, got: sc.got, tot: sc.tot });
   }
   var wrong = [];
-  for (k = 0; k < state.answers.length; k++) {
-    var a = state.answers[k];
-    if (!a.ok) {
-      var q = SECTIONS[a.si].questions[a.qi];
-      wrong.push({
-        sec: SECTIONS[a.si].name,
-        q: q.q.replace(/<[^>]*>/g, "") + (q.ar ? "  (" + q.ar + ")" : ""),
-        your: q.options[a.opt].replace(/<[^>]*>/g, ""),
-        right: q.options[q.correct].replace(/<[^>]*>/g, "")
-      });
+  for (ss = 0; ss < SECTIONS.length; ss++) {
+    for (qq = 0; qq < SECTIONS[ss].questions.length; qq++) {
+      aa = answerOf(ss, qq);
+      if (aa && !aa.ok) {
+        var q = SECTIONS[ss].questions[qq];
+        wrong.push({
+          sec: SECTIONS[ss].name,
+          q: q.q.replace(/<[^>]*>/g, "") + (q.ar ? "  (" + q.ar + ")" : ""),
+          your: q.options[aa.opt].replace(/<[^>]*>/g, ""),
+          right: q.options[q.correct].replace(/<[^>]*>/g, "")
+        });
+      }
     }
   }
 
