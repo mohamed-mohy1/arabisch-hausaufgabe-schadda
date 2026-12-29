@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Arabisch-Übung: Schadda</title>
+<style>
+* { box-sizing: border-box; -webkit-tap-highlight-color: rgba(0,0,0,0); }
+html, body { margin: 0; padding: 0; }
+body {
+  background-color: #f6efdd;
+  background-image: radial-gradient(#e7dcc2 1px, transparent 1px);
+  background-size: 18px 18px;
+  color: #2b2a20;
+  font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  padding: 14px 12px 46px 12px;
+}
+#app { max-width: 520px; margin: 0 auto; }
+
+.head { text-align: center; padding: 8px 0 14px 0; }
+.head .kicker {
+  display: inline-block;
+  background: #0f3d24;
+  color: #f8f1de;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border-radius: 999px;
+  padding: 4px 12px;
+}
+h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 26px;
+  line-height: 1.2;
+  color: #0f3d24;
+  margin: 10px 0 6px 0;
+}
+.sub { color: #6b6248; font-size: 15px; margin: 0; }
+
+.card {
+  background: #fffdf7;
+  border: 2px solid #e6d9b8;
+  border-radius: 20px;
+  padding: 18px 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 3px 0 #e6d9b8;
+}
+.card.teach { border-color: #cfe0c9; box-shadow: 0 3px 0 #cfe0c9; }
+.card .tag {
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #0f3d24;
+  background: #e6f0e2;
+  border-radius: 999px;
+  padding: 3px 10px;
+  margin-bottom: 8px;
+}
+.card .tag.rep { color: #7a4a08; background: #f8e9c8; }
+
+h2 { font-family: Georgia, "Times New Roman", serif; font-size: 21px; color: #0f3d24; margin: 0 0 10px 0; }
+p { margin: 0 0 10px 0; }
+.small { font-size: 14px; color: #6b6248; }
+.tiny { font-size: 12px; color: #8d846a; }
+
+.btn {
+  display: block;
+  width: 100%;
+  text-align: center;
+  text-decoration: none;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  border-radius: 14px;
+  padding: 15px 14px;
+  margin: 0 0 10px 0;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  border: 2px solid transparent;
+}
+.btn.main { background: #0f3d24; border-color: #0f3d24; color: #f8f1de; }
+.btn.main:active { background: #14512f; }
+.btn.gold { background: #e6a325; border-color: #d4941b; color: #3a2604; }
+.btn.gold:active { background: #d4941b; }
+.btn.line { background: #fffdf7; border-color: #c9b98f; color: #3c3626; }
+.btn.line:active { background: #f3ecdb; }
+
+input[type=text] {
+  display: block;
+  width: 100%;
+  font-family: inherit;
+  font-size: 17px;
+  color: #2b2a20;
+  background: #fdf8ec;
+  border: 2px solid #e2d3ae;
+  border-radius: 14px;
+  padding: 14px;
+  margin: 0 0 12px 0;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.stations { display: block; text-align: center; margin: 2px 0 14px 0; }
+.stations span {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #e2d3ae;
+  margin: 0 3px;
+  vertical-align: middle;
+}
+.stations span.done { background: #0f3d24; }
+.stations span.now { background: #e6a325; width: 15px; height: 15px; }
+
+.bar { height: 9px; background: #eee3ca; border-radius: 6px; overflow: hidden; margin: 4px 0 12px 0; }
+.bar i { display: block; height: 9px; background: #0f3d24; border-radius: 6px; }
+.qnum { font-size: 12px; font-weight: 700; color: #8d846a; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; }
+.q { font-size: 19px; font-weight: 700; line-height: 1.35; margin-bottom: 12px; color: #2b2a20; }
+
+.ar {
+  direction: rtl;
+  font-family: "Noto Naskh Arabic", "Geeza Pro", "Traditional Arabic", Tahoma, serif;
+}
+.ar-mid { font-size: 62px; line-height: 1.6; text-align: center; margin: 2px 0 12px 0; color: #0f3d24; }
+.ar-big { font-size: 78px; line-height: 1.6; text-align: center; margin: 6px 0 18px 0; color: #0f3d24; }
+
+.ex { border: 2px solid #eee3ca; border-radius: 14px; padding: 4px 14px; margin: 10px 0 12px 0; background: #fdf8ec; }
+.exrow {
+  display: -webkit-box; display: -webkit-flex; display: flex;
+  -webkit-box-align: center; -webkit-align-items: center; align-items: center;
+  -webkit-box-pack: justify; -webkit-justify-content: space-between; justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px dashed #e6d9b8;
+}
+.exrow:last-child { border-bottom: 0; }
+.exrow .exlab { font-size: 15px; color: #4c4632; font-weight: 600; }
+.exrow .exar { font-size: 54px; line-height: 1.4; color: #0f3d24; }
+
+.hint {
+  font-size: 14px;
+  color: #5d5539;
+  background: #f6efdb;
+  border-left: 4px solid #e6a325;
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin: 0 0 12px 0;
+}
+.opt {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  color: #2b2a20;
+  background: #fdf8ec;
+  border: 2px solid #e2d3ae;
+  border-radius: 14px;
+  padding: 14px;
+  margin: 0 0 10px 0;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.opt:active { background: #f3ecdb; }
+.opt:disabled { cursor: default; opacity: 1; }
+.opt.optar { font-size: 46px; text-align: center; padding: 8px; }
+.opt.ok { background: #dff3dd; border-color: #2f7d32; }
+.opt.no { background: #fbe2d8; border-color: #b4552d; }
+
+.fb { border-radius: 12px; padding: 10px 12px; margin: 0 0 12px 0; font-size: 15px; }
+.fb.ok { background: #dff3dd; color: #1d4d1f; }
+.fb.no { background: #fbe2d8; color: #7a2c12; }
+.fb b { display: block; margin-bottom: 2px; }
+
+.prev { text-align: center; font-size: 14px; color: #1d4d1f; background: #eaf5e7; border-radius: 999px; padding: 6px 12px; margin: 0 0 12px 0; }
+
+.score { text-align: center; padding: 4px 0 6px 0; }
+.score .big { font-family: Georgia, "Times New Roman", serif; font-size: 40px; color: #0f3d24; line-height: 1.1; }
+.score .stars { font-size: 26px; letter-spacing: 3px; color: #e6a325; margin: 4px 0 2px 0; }
+
+.cert { border: 3px double #c9b98f; border-radius: 20px; background: #fffdf7; padding: 16px 14px; margin-bottom: 12px; }
+.cert h2 { text-align: center; margin-bottom: 4px; }
+
+.rowline { font-size: 14px; color: #4c4632; padding: 6px 0; border-bottom: 1px dashed #e6d9b8; }
+.rowline:last-child { border-bottom: 0; }
+.rowline .sc { float: right; font-weight: 700; color: #0f3d24; }
+.sect { padding: 6px 0; }
+.sect .lab { font-size: 14px; color: #4c4632; margin-bottom: 4px; }
+.sect .val { float: right; font-weight: 700; color: #0f3d24; }
+
+.wrong { background: #fdf3e6; border-radius: 10px; padding: 8px 10px; margin-bottom: 8px; font-size: 14px; }
+.wrong .qq { font-weight: 700; color: #3c3626; display: block; margin-bottom: 2px; }
+.wrong .aa { color: #7a2c12; }
+.wrong .bb { color: #1d4d1f; }
+
+.shot { border: 2px dashed #2f7d32; border-radius: 12px; padding: 10px 12px; font-size: 14px; color: #1d4d1f; background: #f2faf0; margin-bottom: 12px; }
+
+.linkish { display: block; width: 100%; background: none; border: 0; font-family: inherit; font-size: 13px; color: #8d846a; text-decoration: underline; padding: 6px; cursor: pointer; }
+.note { font-size: 12px; color: #8d846a; margin: 0 0 10px 0; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+/* ------------------------------------------------------------------
+   7 + 1 Stationen, 22 Fragen.
+   Neu: die Schadda mit Fatha, Damma und Kasra.
+   Danach Wiederholung von allem, was der Schueler bis hier gelernt hat:
+   die drei Harakat, Sukun, Tanwin, 28 Buchstaben und Schreibrichtung.
+   Alle Ergebnisse werden auf dem Geraet gespeichert (localStorage).
+   ------------------------------------------------------------------ */
+
+var SECTIONS = [
+  {
+    name: "Die Schadda",
+    arName: "الشدة",
+    kind: "neu",
+    learn: "<p>Die Schadda ist ein kleines Zeichen über dem Buchstaben. So sieht sie aus:</p>"
+      + "<div class='ex'><div class='exrow'><span class='exlab'>die Schadda</span><span class='exar ar'>بّ</span></div></div>"
+      + "<p>Sie <b>verdoppelt</b> den Buchstaben. Du hörst ihn zweimal: erst ohne Vokal, dann mit der Haraka.</p>"
+      + "<div class='ex'><div class='exrow'><span class='exlab'>b + ba = bba</span><span class='exar ar'>بَّ</span></div></div>"
+      + "<p class='small'>Die Haraka steht nur einmal da: Fatha und Damma über der Schadda, die Kasra unter dem Buchstaben.</p>",
+    questions: [
+      { q: "Was macht die Schadda mit dem Buchstaben?",
+        hint: "Schadda heißt: doppelt.",
+        options: ["Sie verdoppelt ihn: du hörst ihn zweimal", "Sie nimmt den Vokal weg"],
+        correct: 0,
+        why: "Mit Schadda sagst du den Buchstaben zweimal: b + ba = bba." },
+      { q: "Was steht auf dem Buchstaben?",
+        sign: "ّ",
+        hint: "Sieht aus wie ein kleines w.",
+        options: ["die Schadda", "das Sukun"],
+        correct: 0,
+        why: "Das ist die Schadda. Sie verdoppelt den Buchstaben." }
+    ]
+  },
+  {
+    name: "Schadda mit Fatha, Damma, Kasra",
+    arName: "الشدة مع الحركات",
+    kind: "neu",
+    learn: "<p>Die Schadda kommt mit jeder Haraka:</p>"
+      + "<div class='ex'>"
+      + "<div class='exrow'><span class='exlab'>bba (Fatha)</span><span class='exar ar'>بَّ</span></div>"
+      + "<div class='exrow'><span class='exlab'>bbu (Damma)</span><span class='exar ar'>بُّ</span></div>"
+      + "<div class='exrow'><span class='exlab'>bbi (Kasra)</span><span class='exar ar'>بِّ</span></div>"
+      + "</div>"
+      + "<p class='small'>Fatha und Damma stehen über der Schadda. Die Kasra steht unter dem Buchstaben.</p>",
+    questions: [
+      { q: "Wie klingt dieser Buchstabe?", ar: "بَّ",
+        hint: "Erst b allein, dann ba.",
+        options: ["bba", "ba"],
+        correct: 0,
+        why: "b + ba = bba. Die Schadda verdoppelt das b." },
+      { q: "Wie klingt dieser Buchstabe?", ar: "بُّ",
+        hint: "Damma = u.",
+        options: ["bbu", "bu"],
+        correct: 0,
+        why: "b + bu = bbu." },
+      { q: "Wie klingt dieser Buchstabe?", ar: "بِّ",
+        hint: "Kasra = i.",
+        options: ["bbi", "bi"],
+        correct: 0,
+        why: "b + bi = bbi." }
+    ]
+  },
+  {
+    name: "Schadda üben",
+    arName: "تدريب",
+    kind: "ueben",
+    learn: "<p>Schau genau auf das Zeichen über dem Buchstaben. Steht dort eine Schadda, sagst du den Buchstaben zweimal.</p>"
+      + "<div class='ex'><div class='exrow'><span class='exlab'>Mu-ham-mad</span><span class='exar ar'>مُحَمَّد</span></div></div>"
+      + "<p class='small'>Hier hörst du das m zweimal.</p>",
+    questions: [
+      { q: "Wie oft hörst du einen Buchstaben mit Schadda?",
+        hint: "Verdoppelt.",
+        options: ["zweimal", "einmal"],
+        correct: 0,
+        why: "Zweimal: erst ohne Vokal, dann mit der Haraka." },
+      { q: "Was steht auf dem Buchstaben?",
+        sign: "ٌ",
+        hint: "Zwei kleine Striche. Kein w.",
+        options: ["der Tanwin mit Damma (-un)", "die Schadda"],
+        correct: 0,
+        why: "Das ist der Tanwin mit Damma. Die Schadda sieht anders aus." },
+      { q: "Welches ist die Schadda mit Kasra?",
+        arOpts: true,
+        hint: "Die Kasra steht unter dem Buchstaben.",
+        options: ["بِّ", "بُّ"],
+        correct: 0,
+        why: "بِّ = bbi. Die Kasra steht unter dem Buchstaben." }
+    ]
+  },
+  {
+    name: "Wiederholung: die drei Harakat",
+    arName: "الحركات",
+    kind: "wdh",
+    learn: "<p>Fatha = a · Damma = u · Kasra = i</p>"
+      + "<div class='ex'>"
+      + "<div class='exrow'><span class='exlab'>ba (Fatha)</span><span class='exar ar'>بَ</span></div>"
+      + "<div class='exrow'><span class='exlab'>bu (Damma)</span><span class='exar ar'>بُ</span></div>"
+      + "<div class='exrow'><span class='exlab'>bi (Kasra)</span><span class='exar ar'>بِ</span></div>"
+      + "</div>",
+    questions: [
+      { q: "Die Kasra klingt wie ...",
+        hint: "Wie das i in „mit“.",
+        options: ["i", "a"],
+        correct: 0,
+        why: "Kasra = i. Fatha = a, Damma = u." },
+      { q: "Was steht auf dem Buchstaben?",
+        sign: "ُ",
+        hint: "Ein kleines w über dem Buchstaben.",
+        options: ["die Damma", "die Kasra"],
+        correct: 0,
+        why: "Das ist die Damma. Sie klingt wie u." },
+      { q: "Wie klingt dieser Buchstabe?", ar: "بِ",
+        hint: "Kasra = i.",
+        options: ["bi", "bu"],
+        correct: 0,
+        why: "Kasra + b = bi." }
+    ]
+  },
+  {
+    name: "Wiederholung: Sukun",
+    arName: "السكون",
+    kind: "wdh",
+    learn: "<p>Das Sukun ist ein kleiner Kreis über dem Buchstaben. Mit Sukun steht der Buchstabe still: kein a, kein u, kein i.</p>"
+      + "<div class='ex'><div class='exrow'><span class='exlab'>b (kein Vokal)</span><span class='exar ar'>بْ</span></div></div>",
+    questions: [
+      { q: "Was bedeutet das Sukun?",
+        hint: "Es kommt kein Vokal dazu.",
+        options: ["kein Vokal: der Buchstabe steht still", "ein -n am Ende"],
+        correct: 0,
+        why: "Sukun = kein Vokal. Der Buchstabe steht still." },
+      { q: "Wie klingt dieser Buchstabe?", ar: "بْ",
+        hint: "Nur der Buchstabe.",
+        options: ["b", "ba"],
+        correct: 0,
+        why: "بْ = b. Kein Vokal." }
+    ]
+  },
+  {
+    name: "Wiederholung: Tanwin",
+    arName: "التنوين",
+    kind: "wdh",
+    learn: "<p>Tanwin heißt: am Ende kommt ein <b>-n</b> dazu.</p>"
+      + "<div class='ex'>"
+      + "<div class='exrow'><span class='exlab'>ban</span><span class='exar ar'>بًا</span></div>"
+      + "<div class='exrow'><span class='exlab'>bun</span><span class='exar ar'>بٌ</span></div>"
+      + "<div class='exrow'><span class='exlab'>bin</span><span class='exar ar'>بٍ</span></div>"
+      + "</div>",
+    questions: [
+      { q: "Was kommt beim Tanwin am Ende dazu?",
+        hint: "Ein Buchstabe, den du auch im Deutschen kennst.",
+        options: ["ein -n", "ein -t"],
+        correct: 0,
+        why: "Tanwin = Haraka + n am Ende." },
+      { q: "Wie klingt dieser Buchstabe?", ar: "بٌ",
+        hint: "Damma = u.",
+        options: ["bun", "ban"],
+        correct: 0,
+        why: "Damma + n = bun." },
+      { q: "Welches Wort hat den Tanwin mit Kasra (-in)?",
+        arOpts: true,
+        hint: "Kasra = i.",
+        options: ["bin بٍ", "bun بٌ"],
+        correct: 0,
+        why: "Kasra + n = bin." }
+    ]
+  },
+  {
+    name: "Wiederholung: Buchstaben und Schreiben",
+    arName: "الحروف",
+    kind: "wdh",
+    learn: "<p>Das arabische Alphabet hat <b>28 Buchstaben</b>. Mit ihnen schreibst du jedes Wort.</p>"
+      + "<p>Du schreibst <b>von rechts nach links</b>, und es gibt keine großen und kleinen Buchstaben.</p>",
+    questions: [
+      { q: "Wie viele Buchstaben hat das arabische Alphabet?",
+        hint: "Nicht 26 wie im Deutschen.",
+        options: ["28", "26"],
+        correct: 0,
+        why: "28 Buchstaben. Mit ihnen schreibst du jedes Wort." },
+      { q: "In welche Richtung schreibst du Arabisch?",
+        hint: "Nicht wie im Deutschen.",
+        options: ["von rechts nach links", "von links nach rechts"],
+        correct: 0,
+        why: "Arabisch schreibst du von rechts nach links." }
+    ]
+  },
+  {
+    name: "Alles gemischt",
+    arName: "مراجعة",
+    kind: "mix",
+    learn: "<p>Jetzt alles zusammen: Harakat, Sukun, Tanwin und die neue Schadda.</p>"
+      + "<p class='small'>Schadda = der Buchstabe zweimal. Tanwin = ein -n am Ende. Sukun = kein Vokal.</p>",
+    questions: [
+      { q: "Welches Zeichen bedeutet: der Buchstabe steht still?",
+        arOpts: true,
+        hint: "Der kleine Kreis.",
+        options: ["بْ", "بّ"],
+        correct: 0,
+        why: "بْ = Sukun: kein Vokal. بّ = Schadda: doppelt." },
+      { q: "Wie klingt dieser Buchstabe?", ar: "بِّ",
+        hint: "Schadda verdoppelt den Buchstaben.",
+        options: ["bbi", "bin"],
+        correct: 0,
+        why: "Schadda + Kasra = bbi. Mit Tanwin wäre es bin." },
+      { q: "Wie klingt dieser Buchstabe?", ar: "بٍ",
+        hint: "Hier ist keine Schadda, sondern ein Tanwin.",
+        options: ["bin", "bbi"],
+        correct: 0,
+        why: "Tanwin mit Kasra = bin." },
+      { q: "Was ist der Unterschied zwischen Schadda und Tanwin?",
+        hint: "Das eine verdoppelt, das andere hängt ein -n an.",
+        options: ["Die Schadda verdoppelt den Buchstaben, der Tanwin hängt ein -n an", "Beide sind dasselbe"],
+        correct: 0,
+        why: "Schadda = Buchstabe zweimal. Tanwin = Haraka + n." }
+    ]
+  }
+];
+
+var TOTAL = 0, i, s;
+for (s = 0; s < SECTIONS.length; s++) { TOTAL += SECTIONS[s].questions.length; }
+var MINUTES = Math.max(3, Math.round(TOTAL * 18 / 60));
+
+var KEY = "arabisch_schadda_v1";
+var app = document.getElementById("app");
+var state = { name: "", si: 0, qi: 0, answers: [] };
+var store = { attempts: [], current: null, lastName: "" };
+
+/* ---------------- Speicher ---------------- */
+function loadStore() {
+  try {
+    var raw = window.localStorage.getItem(KEY);
+    if (!raw) { return; }
+    var o = JSON.parse(raw);
+    if (o && o.attempts) { store.attempts = o.attempts; }
+    if (o && o.current) { store.current = o.current; }
+    if (o && o.lastName) { store.lastName = o.lastName; }
+  } catch (e) { store = { attempts: [], current: null, lastName: "" }; }
+}
+function saveStore() {
+  try { window.localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {}
+}
+function saveCurrent() {
+  store.current = { name: state.name, si: state.si, qi: state.qi, answers: state.answers, started: state.started };
+  saveStore();
+}
+
+/* ---------------- Helfer ---------------- */
+function esc(t) {
+  return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+function pad(n) { return (n < 10 ? "0" : "") + n; }
+function dateStr(iso) {
+  var d = new Date(iso);
+  if (isNaN(d.getTime())) { return ""; }
+  return pad(d.getDate()) + "." + pad(d.getMonth() + 1) + "." + d.getFullYear() + " · " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+}
+function head(kicker, title, sub) {
+  return "<div class='head'>"
+    + (kicker ? "<span class='kicker'>" + kicker + "</span>" : "")
+    + "<h1>" + title + "</h1>"
+    + (sub ? "<p class='sub'>" + sub + "</p>" : "")
+    + "</div>";
+}
+function stations(active) {
+  var o = "<div class='stations'>";
+  for (var k = 0; k < SECTIONS.length; k++) {
+    o += "<span class='" + (k < active ? "done" : (k === active ? "now" : "")) + "'></span>";
+  }
+  return o + "</div>";
+}
+function answerOf(si, qi) {
+  for (var k = 0; k < state.answers.length; k++) {
+    if (state.answers[k].si === si && state.answers[k].qi === qi) { return state.answers[k]; }
+  }
+  return null;
+}
+function sectionScore(si) {
+  var got = 0, tot = 0, k;
+  for (k = 0; k < SECTIONS[si].questions.length; k++) {
+    tot++;
+    if (answerOf(si, k) && answerOf(si, k).ok) { got++; }
+  }
+  return { got: got, tot: tot };
+}
+function offsetOf(si) {
+  var o = 0;
+  for (var k = 0; k < si; k++) { o += SECTIONS[k].questions.length; }
+  return o;
+}
+
+/* ---------------- Start ---------------- */
+function goStart() {
+  var h = head("Hausaufgabe · Arabisch", "Deine Schadda-Werkstatt",
+    SECTIONS.length + " Stationen · " + TOTAL + " Fragen · ca. " + MINUTES + " Minuten");
+  h += "<div class='card'>";
+  h += "<p>Heute neu: die <b>Schadda</b> mit Fatha, Damma und Kasra.</p>";
+  h += "<p class='small'>Danach kommt eine kurze Wiederholung von allem, was du schon gelernt hast: die drei Harakat, das Sukun, den Tanwin und die Buchstaben.</p>";
+  h += "<p class='tiny'>Zum Schluss siehst du dein Ergebnis und kannst es deinem Lehrer schicken.</p>";
+  h += "</div>";
+
+  if (store.current && store.current.answers && store.current.answers.length) {
+    var c = store.current;
+    h += "<div class='card'>";
+    h += "<h2>Weitermachen?</h2>";
+    h += "<p class='small'>" + esc(c.name || "Dein Versuch") + " · Station " + (c.si + 1) + " von " + SECTIONS.length + " · " + c.answers.length + " von " + TOTAL + " Fragen beantwortet</p>";
+    h += "<button class='btn gold' onclick='resumeGame()'>Weitermachen</button>";
+    h += "<button class='btn line' onclick='newGame()'>Neu anfangen</button>";
+    h += "</div>";
+  } else {
+    h += "<div class='card'>";
+    h += "<h2>Wie heißt du?</h2>";
+    h += "<input type='text' id='nm' value='" + esc(store.lastName || "") + "' placeholder='Dein Name'>";
+    h += "<button class='btn main' onclick='startGame()'>Start</button>";
+    h += "</div>";
+  }
+
+  if (store.attempts.length) {
+    h += "<div class='card'>";
+    h += "<h2>Deine letzten Versuche</h2>";
+    var n = Math.min(3, store.attempts.length), k;
+    for (k = 0; k < n; k++) {
+      var a = store.attempts[store.attempts.length - 1 - k];
+      h += "<div class='rowline'>" + dateStr(a.date) + " · " + esc(a.name || "") + "<span class='sc'>" + a.score + " / " + a.total + "</span></div>";
+    }
+    h += "</div>";
+  }
+
+  h += "<button class='linkish' onclick='openTeacher()'>Ergebnisse für den Lehrer</button>";
+  app.innerHTML = h;
+  window.scrollTo(0, 0);
+}
+
+function newGame() {
+  store.current = null;
+  saveStore();
+  goStart();
+}
+
+function startGame() {
+  var el = document.getElementById("nm");
+  var nm = el ? el.value : "";
+  nm = (nm || "").replace(/^\s+|\s+$/g, "");
+  if (!nm) { nm = "Schüler"; }
+  store.lastName = nm;
+  state = { name: nm, si: 0, qi: 0, answers: [], started: new Date().toISOString() };
+  saveCurrent();
+  showLearn();
+}
+
+function resumeGame() {
+  var c = store.current;
+  if (!c) { goStart(); return; }
+  state = { name: c.name, si: c.si, qi: c.qi, answers: c.answers || [], started: c.started };
+  showQ();
+}
+
+/* ---------------- Lernen ---------------- */
+function showLearn() {
+  var sec = SECTIONS[state.si];
+  var h = head("Station " + (state.si + 1) + " von " + SECTIONS.length, sec.name, "<span class='ar' style='font-size:20px'>" + sec.arName + "</span>");
+  h += stations(state.si);
+  if (state.si > 0) {
+    var pv = sectionScore(state.si - 1);
+    h += "<div class='prev'>Station " + state.si + " geschafft: " + pv.got + " / " + pv.tot + " richtig</div>";
+  }
+  h += "<div class='card teach'>";
+  h += "<span class='tag" + (sec.kind === "wdh" ? " rep" : "") + "'>" + (sec.kind === "wdh" ? "Wiederholung" : "Neu") + "</span>";
+  h += sec.learn;
+  h += "</div>";
+  h += "<button class='btn main' onclick='showQ()'>Los geht's</button>";
+  app.innerHTML = h;
+  window.scrollTo(0, 0);
+}
+
+/* ---------------- Fragen ---------------- */
+function showQ() {
+  var sec = SECTIONS[state.si];
+  var q = sec.questions[state.qi];
+  var h = head("Station " + (state.si + 1) + " von " + SECTIONS.length, sec.name, "<span class='ar' style='font-size:20px'>" + sec.arName + "</span>");
+  h += stations(state.si);
+  h += "<div class='card'>";
+  h += "<div class='qnum'>Frage " + (offsetOf(state.si) + state.qi + 1) + " von " + TOTAL + "</div>";
+  h += "<div class='bar'><i style='width:" + Math.round(((offsetOf(state.si) + state.qi) / TOTAL) * 100) + "%'></i></div>";
+  if (q.sign) { h += "<div class='ar ar-big'>ب" + q.sign + "</div>"; }
+  if (q.ar) { h += "<div class='ar ar-mid'>" + q.ar + "</div>"; }
+  h += "<div class='q'>" + q.q + "</div>";
+  h += "<div class='hint'>Tipp: " + q.hint + "</div>";
+  for (var k = 0; k < q.options.length; k++) {
+    var cls = "opt" + (q.arOpts ? " optar ar" : "");
+    h += "<button class='" + cls + "' onclick='answer(" + k + ")' id='o" + k + "'>" + q.options[k] + "</button>";
+  }
+  h += "<div id='fb'></div>";
+  h += "<div id='nx'></div>";
+  h += "</div>";
+  app.innerHTML = h;
+  window.scrollTo(0, 0);
+}
+
+function answer(k) {
+  var sec = SECTIONS[state.si];
+  var q = sec.questions[state.qi];
+  var ok = (k === q.correct);
+  state.answers.push({ si: state.si, qi: state.qi, opt: k, ok: ok });
+  saveCurrent();
+
+  for (var j = 0; j < q.options.length; j++) {
+    var el = document.getElementById("o" + j);
+    if (!el) { continue; }
+    el.disabled = true;
+    if (j === q.correct) { el.className += " ok"; }
+    else if (j === k) { el.className += " no"; }
+  }
+  var fb = document.getElementById("fb");
+  fb.className = "fb " + (ok ? "ok" : "no");
+  fb.innerHTML = "<b>" + (ok ? "Richtig!" : "Nicht ganz.") + "</b>" + q.why;
+
+  var nx = document.getElementById("nx");
+  var lastQ = (state.qi === sec.questions.length - 1);
+  var lastS = (state.si === SECTIONS.length - 1);
+  var label = lastQ ? (lastS ? "Ergebnis ansehen" : "Nächste Station") : "Weiter";
+  nx.innerHTML = "<button class='btn " + (ok ? "main" : "gold") + "' onclick='nextStep()'>" + label + "</button>";
+}
+
+function nextStep() {
+  var sec = SECTIONS[state.si];
+  if (state.qi < sec.questions.length - 1) {
+    state.qi++;
+    saveCurrent();
+    showQ();
+    return;
+  }
+  if (state.si < SECTIONS.length - 1) {
+    state.si++;
+    state.qi = 0;
+    saveCurrent();
+    showLearn();
+    return;
+  }
+  showResult();
+}
+
+/* ---------------- Ergebnis ---------------- */
+function showResult() {
+  var score = 0, k;
+  for (k = 0; k < state.answers.length; k++) { if (state.answers[k].ok) { score++; } }
+  var pct = Math.round((score / TOTAL) * 100);
+  var stars = pct >= 90 ? 5 : pct >= 75 ? 4 : pct >= 60 ? 3 : pct >= 40 ? 2 : 1;
+  var starStr = "";
+  for (k = 0; k < 5; k++) { starStr += (k < stars ? "★" : "☆"); }
+
+  var secs = [];
+  for (k = 0; k < SECTIONS.length; k++) {
+    var sc = sectionScore(k);
+    secs.push({ ar: SECTIONS[k].arName, de: SECTIONS[k].name, got: sc.got, tot: sc.tot });
+  }
+  var wrong = [];
+  for (k = 0; k < state.answers.length; k++) {
+    var a = state.answers[k];
+    if (!a.ok) {
+      var q = SECTIONS[a.si].questions[a.qi];
+      wrong.push({
+        sec: SECTIONS[a.si].name,
+        q: q.q.replace(/<[^>]*>/g, "") + (q.ar ? "  (" + q.ar + ")" : ""),
+        your: q.options[a.opt].replace(/<[^>]*>/g, ""),
+        right: q.options[q.correct].replace(/<[^>]*>/g, "")
+      });
+    }
+  }
+
+  store.attempts.push({
+    name: state.name,
+    date: new Date().toISOString(),
+    score: score,
+    total: TOTAL,
+    stars: stars,
+    sections: secs,
+    wrong: wrong
+  });
+  if (store.attempts.length > 20) { store.attempts = store.attempts.slice(store.attempts.length - 20); }
+  store.current = null;
+  saveStore();
+
+  var h = head("Fertig", "Dein Ergebnis", "");
+  h += "<div class='cert'>";
+  h += "<h2>" + esc(state.name) + "</h2>";
+  h += "<div class='score'><div class='big'>" + score + " / " + TOTAL + "</div>";
+  h += "<div class='stars'>" + starStr + "</div>";
+  h += "<div class='small'>" + pct + " % richtig</div></div>";
+  for (k = 0; k < secs.length; k++) {
+    var p = secs[k].tot ? Math.round((secs[k].got / secs[k].tot) * 100) : 0;
+    h += "<div class='sect'><div class='lab'>" + secs[k].ar + " · " + secs[k].de
+      + "<span class='val'>" + secs[k].got + " / " + secs[k].tot + "</span></div>"
+      + "<div class='bar'><i style='width:" + p + "%'></i></div></div>";
+  }
+  h += "</div>";
+
+  if (wrong.length) {
+    h += "<div class='card'>";
+    h += "<h2>Das schauen wir nochmal an</h2>";
+    for (k = 0; k < wrong.length; k++) {
+      h += "<div class='wrong'><span class='qq'>" + esc(wrong[k].q) + "</span>"
+        + "<span class='aa'>Deine Antwort: " + esc(wrong[k].your) + "</span><br>"
+        + "<span class='bb'>Richtig: " + esc(wrong[k].right) + "</span></div>";
+    }
+    h += "</div>";
+  } else {
+    h += "<div class='card'><h2>Alles richtig!</h2><p class='small'>Kein Fehler. Sehr gut gemacht.</p></div>";
+  }
+
+  h += "<div class='card'>";
+  h += "<div class='shot'>📷 Mach einen Screenshot von diesem Ergebnis und schick ihn deinem Lehrer.</div>";
+  h += "<button class='btn main' onclick='again()'>Nochmal spielen</button>";
+  h += "<button class='btn line' onclick='goStart()'>Zur Startseite</button>";
+  h += "<p class='tiny' style='text-align:center;margin:8px 0 0 0'>Dein Ergebnis ist auf diesem Gerät gespeichert.</p>";
+  h += "</div>";
+
+  app.innerHTML = h;
+  window.scrollTo(0, 0);
+}
+
+function again() {
+  state = { name: state.name, si: 0, qi: 0, answers: [], started: new Date().toISOString() };
+  saveCurrent();
+  showLearn();
+}
+
+/* ---------------- Lehrer-Ansicht ---------------- */
+function openTeacher() {
+  var h = head("Für den Lehrer", "Gespeicherte Ergebnisse", "");
+  if (!store.attempts.length) {
+    h += "<div class='card'><p class='small'>Noch kein Ergebnis gespeichert. Sobald der Schüler die Übung beendet, steht es hier.</p></div>";
+  }
+  for (var k = store.attempts.length - 1; k >= 0; k--) {
+    var a = store.attempts[k];
+    h += "<div class='card'>";
+    h += "<h2>" + esc(a.name) + " · " + a.score + " / " + a.total + "</h2>";
+    h += "<p class='tiny'>" + dateStr(a.date) + "</p>";
+    for (var j = 0; j < a.sections.length; j++) {
+      h += "<div class='rowline'>" + a.sections[j].ar + " · " + a.sections[j].de + "<span class='sc'>" + a.sections[j].got + " / " + a.sections[j].tot + "</span></div>";
+    }
+    if (a.wrong && a.wrong.length) {
+      h += "<p class='small' style='margin-top:10px'>Fehler:</p>";
+      for (var w = 0; w < a.wrong.length; w++) {
+        h += "<div class='wrong'><span class='qq'>" + esc(a.wrong[w].q) + "</span>"
+          + "<span class='aa'>Schüler: " + esc(a.wrong[w].your) + "</span><br>"
+          + "<span class='bb'>Richtig: " + esc(a.wrong[w].right) + "</span></div>";
+      }
+    } else {
+      h += "<p class='small'>Keine Fehler.</p>";
+    }
+    h += "</div>";
+  }
+  h += "<p class='note'>Diese Ergebnisse liegen nur auf diesem Gerät (im Browser gespeichert).</p>";
+  h += "<button class='btn line' onclick='goStart()'>Zurück</button>";
+  h += "<button class='linkish' onclick='clearAll()'>Alle gespeicherten Daten löschen</button>";
+  app.innerHTML = h;
+  window.scrollTo(0, 0);
+}
+
+function clearAll() {
+  if (!window.confirm("Alle gespeicherten Ergebnisse auf diesem Gerät löschen?")) { return; }
+  store = { attempts: [], current: null, lastName: "" };
+  try { window.localStorage.removeItem(KEY); } catch (e) {}
+  goStart();
+}
+
+/* ---------------- Start ---------------- */
+loadStore();
+goStart();
+</script>
+</body>
+</html>
